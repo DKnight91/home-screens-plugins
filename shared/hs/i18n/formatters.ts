@@ -1,0 +1,1 @@
+export { formatDateSync } from './index';

@@ -1,0 +1,244 @@
+{
+  "id": "garbage-day-plus",
+  "name": "Garbage Day (green)",
+  "version": "1.0.0",
+  "description": "The built-in Garbage Day module with a highlight color you choose (green by default).",
+  "author": "DKnight91",
+  "license": "MIT",
+  "minAppVersion": "1.7.1",
+  "moduleType": "garbage-day-plus",
+  "category": "Personal",
+  "icon": "Trash2",
+  "defaultConfig": {
+    "trashDay": 1,
+    "trashFrequency": "weekly",
+    "trashStartDate": "",
+    "trashColor": "#6ee7b7",
+    "recyclingDay": 1,
+    "recyclingFrequency": "weekly",
+    "recyclingStartDate": "",
+    "recyclingColor": "#93c5fd",
+    "customDay": -1,
+    "customFrequency": "weekly",
+    "customStartDate": "",
+    "customColor": "#fbbf24",
+    "customLabel": "Yard Waste",
+    "highlightMode": "day-before",
+    "highlightColor": "#22c55e"
+  },
+  "defaultSize": {
+    "w": 350,
+    "h": 320
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "trashDay": {
+        "type": "number",
+        "enum": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "enumLabels": [
+          "Off",
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "ui:widget": "select",
+        "title": "Collection day",
+        "ui:group": "Trash"
+      },
+      "trashFrequency": {
+        "type": "string",
+        "enum": [
+          "weekly",
+          "biweekly"
+        ],
+        "enumLabels": [
+          "Every week",
+          "Every other week"
+        ],
+        "ui:widget": "select",
+        "title": "How often",
+        "ui:group": "Trash"
+      },
+      "trashStartDate": {
+        "type": "string",
+        "title": "A collection date (every other week only)",
+        "description": "Any date this collection happened, as YYYY-MM-DD.",
+        "ui:widget": "text",
+        "ui:placeholder": "2026-01-05",
+        "ui:group": "Trash",
+        "ui:showWhen": {
+          "field": "trashFrequency",
+          "equals": "biweekly"
+        }
+      },
+      "trashColor": {
+        "type": "string",
+        "title": "Icon color",
+        "ui:widget": "color",
+        "ui:group": "Trash"
+      },
+      "recyclingDay": {
+        "type": "number",
+        "enum": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "enumLabels": [
+          "Off",
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "ui:widget": "select",
+        "title": "Collection day",
+        "ui:group": "Recycling"
+      },
+      "recyclingFrequency": {
+        "type": "string",
+        "enum": [
+          "weekly",
+          "biweekly"
+        ],
+        "enumLabels": [
+          "Every week",
+          "Every other week"
+        ],
+        "ui:widget": "select",
+        "title": "How often",
+        "ui:group": "Recycling"
+      },
+      "recyclingStartDate": {
+        "type": "string",
+        "title": "A collection date (every other week only)",
+        "description": "Any date this collection happened, as YYYY-MM-DD.",
+        "ui:widget": "text",
+        "ui:placeholder": "2026-01-05",
+        "ui:group": "Recycling",
+        "ui:showWhen": {
+          "field": "recyclingFrequency",
+          "equals": "biweekly"
+        }
+      },
+      "recyclingColor": {
+        "type": "string",
+        "title": "Icon color",
+        "ui:widget": "color",
+        "ui:group": "Recycling"
+      },
+      "customLabel": {
+        "type": "string",
+        "title": "Name",
+        "ui:widget": "text",
+        "ui:placeholder": "Yard Waste",
+        "ui:group": "Third collection"
+      },
+      "customDay": {
+        "type": "number",
+        "enum": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "enumLabels": [
+          "Off",
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "ui:widget": "select",
+        "title": "Collection day",
+        "ui:group": "Third collection"
+      },
+      "customFrequency": {
+        "type": "string",
+        "enum": [
+          "weekly",
+          "biweekly"
+        ],
+        "enumLabels": [
+          "Every week",
+          "Every other week"
+        ],
+        "ui:widget": "select",
+        "title": "How often",
+        "ui:group": "Third collection"
+      },
+      "customStartDate": {
+        "type": "string",
+        "title": "A collection date (every other week only)",
+        "description": "Any date this collection happened, as YYYY-MM-DD.",
+        "ui:widget": "text",
+        "ui:placeholder": "2026-01-05",
+        "ui:group": "Third collection",
+        "ui:showWhen": {
+          "field": "customFrequency",
+          "equals": "biweekly"
+        }
+      },
+      "customColor": {
+        "type": "string",
+        "title": "Icon color",
+        "ui:widget": "color",
+        "ui:group": "Third collection"
+      },
+      "highlightMode": {
+        "type": "string",
+        "title": "Highlight",
+        "enum": [
+          "day-before",
+          "day-of"
+        ],
+        "enumLabels": [
+          "The day before and the day of",
+          "Only on the day"
+        ],
+        "ui:widget": "select",
+        "ui:group": "Highlight"
+      },
+      "highlightColor": {
+        "type": "string",
+        "title": "Highlight color",
+        "ui:widget": "color",
+        "ui:group": "Highlight"
+      }
+    }
+  },
+  "exports": {
+    "component": "default"
+  },
+  "dataRequirements": [],
+  "permissions": []
+}

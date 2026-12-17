@@ -1,0 +1,48 @@
+{
+  "modules": {
+    "todoist": {
+      "loading": "Loading tasks\u2026",
+      "empty": "No tasks to show",
+      "taskCount": {
+        "one": "{count} task",
+        "other": "{count} tasks"
+      },
+      "recurringTooltip": "Recurring",
+      "completeAriaLabel": "Complete: {content}",
+      "priority": {
+        "urgent": "Urgent",
+        "high": "High",
+        "medium": "Medium",
+        "normal": "Normal"
+      },
+      "groups": {
+        "overdue": "Overdue",
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "thisWeek": "This Week",
+        "upcoming": "Upcoming",
+        "noDate": "No Date",
+        "noLabel": "No Label"
+      },
+      "dueDate": {
+        "yesterday": "Yesterday",
+        "today": "Today",
+        "todayAtTime": "Today {time}",
+        "tomorrow": "Tomorrow",
+        "daysOverdue": {
+          "one": "{count}d overdue",
+          "other": "{count}d overdue"
+        }
+      },
+      "focus": {
+        "allClear": "All clear for today!",
+        "allCaughtUp": "You're all caught up!",
+        "taskRemaining": {
+          "one": "task remaining",
+          "other": "tasks remaining"
+        }
+      },
+      "completedAriaLabel": "Done: {content}"
+    }
+  }
+}

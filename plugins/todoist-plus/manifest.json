@@ -1,0 +1,173 @@
+{
+  "id": "todoist-plus",
+  "name": "Todoist (done today)",
+  "version": "1.0.0",
+  "description": "The built-in Todoist module, but tasks you tick off stay on the list, crossed out, until midnight.",
+  "author": "DKnight91",
+  "license": "MIT",
+  "minAppVersion": "1.7.1",
+  "moduleType": "todoist-plus",
+  "category": "Personal",
+  "icon": "ListChecks",
+  "defaultConfig": {
+    "viewMode": "list",
+    "groupBy": "date",
+    "sortBy": "default",
+    "projectFilter": "",
+    "labelFilter": "",
+    "showNoDueDate": true,
+    "showSubtasks": true,
+    "showLabels": true,
+    "showProject": true,
+    "showDescription": false,
+    "maxTasks": 30,
+    "refreshIntervalMs": 60000,
+    "title": "Todoist",
+    "allowComplete": true
+  },
+  "defaultSize": {
+    "w": 400,
+    "h": 500
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "ui:widget": "text",
+        "ui:group": "Content"
+      },
+      "viewMode": {
+        "type": "string",
+        "title": "View",
+        "enum": [
+          "list",
+          "board",
+          "focus"
+        ],
+        "enumLabels": [
+          "List",
+          "Board",
+          "Focus (today and overdue)"
+        ],
+        "ui:widget": "select",
+        "ui:group": "Content"
+      },
+      "groupBy": {
+        "type": "string",
+        "title": "Group by",
+        "enum": [
+          "none",
+          "project",
+          "priority",
+          "date",
+          "label"
+        ],
+        "enumLabels": [
+          "Nothing",
+          "Project",
+          "Priority",
+          "Due date",
+          "Label"
+        ],
+        "ui:widget": "select",
+        "ui:group": "Content"
+      },
+      "sortBy": {
+        "type": "string",
+        "title": "Sort by",
+        "enum": [
+          "default",
+          "priority",
+          "due_date",
+          "alphabetical"
+        ],
+        "enumLabels": [
+          "Todoist order",
+          "Priority",
+          "Due date",
+          "A to Z"
+        ],
+        "ui:widget": "select",
+        "ui:group": "Content"
+      },
+      "allowComplete": {
+        "type": "boolean",
+        "title": "Tap to complete",
+        "description": "Tapping a task's circle closes it in Todoist. It stays on the list, crossed out, until midnight.",
+        "ui:widget": "toggle",
+        "ui:group": "Content"
+      },
+      "projectFilter": {
+        "type": "string",
+        "title": "Only these projects",
+        "description": "Comma-separated project names. Empty shows all.",
+        "ui:widget": "text",
+        "ui:group": "Filters"
+      },
+      "labelFilter": {
+        "type": "string",
+        "title": "Only these labels",
+        "description": "Comma-separated label names. Empty shows all.",
+        "ui:widget": "text",
+        "ui:group": "Filters"
+      },
+      "showNoDueDate": {
+        "type": "boolean",
+        "title": "Tasks with no due date",
+        "ui:widget": "toggle",
+        "ui:group": "Filters"
+      },
+      "maxTasks": {
+        "type": "number",
+        "title": "Most tasks to show",
+        "minimum": 5,
+        "maximum": 100,
+        "ui:widget": "slider",
+        "ui:step": 5,
+        "ui:group": "Filters"
+      },
+      "showSubtasks": {
+        "type": "boolean",
+        "title": "Subtasks",
+        "ui:widget": "toggle",
+        "ui:group": "What shows"
+      },
+      "showProject": {
+        "type": "boolean",
+        "title": "Project",
+        "ui:widget": "toggle",
+        "ui:group": "What shows"
+      },
+      "showLabels": {
+        "type": "boolean",
+        "title": "Labels",
+        "ui:widget": "toggle",
+        "ui:group": "What shows"
+      },
+      "showDescription": {
+        "type": "boolean",
+        "title": "Description",
+        "ui:widget": "toggle",
+        "ui:group": "What shows"
+      },
+      "refreshIntervalMs": {
+        "type": "number",
+        "title": "Refresh every (ms)",
+        "minimum": 30000,
+        "maximum": 600000,
+        "ui:widget": "slider",
+        "ui:step": 30000,
+        "ui:group": "Timing"
+      }
+    }
+  },
+  "exports": {
+    "component": "default"
+  },
+  "dataRequirements": [],
+  "permissions": [
+    "network"
+  ]
+}

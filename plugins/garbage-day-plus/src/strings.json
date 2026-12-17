@@ -1,0 +1,22 @@
+{
+  "modules": {
+    "garbage-day": {
+      "header": "Collection Schedule",
+      "nextDay": "Next {day}",
+      "emptyState": "Set collection days in module settings",
+      "labels": {
+        "trash": "Trash",
+        "recycling": "Recycling",
+        "yardWaste": "Yard Waste"
+      },
+      "frequency": {
+        "weekly": "{day}",
+        "biweekly": "Every other {day}"
+      }
+    }
+  },
+  "core": {
+    "today": "Today",
+    "tomorrow": "Tomorrow"
+  }
+}
