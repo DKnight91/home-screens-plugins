@@ -1,0 +1,114 @@
+{
+  "id": "roomba-care",
+  "name": "Roomba care",
+  "version": "1.0.0",
+  "description": "Countdown bars for your Roomba's filter, brushes and other parts, read from Home Assistant (Roomba+ integration).",
+  "author": "DKnight91",
+  "license": "MIT",
+  "minAppVersion": "1.8.0",
+  "moduleType": "roomba-care",
+  "category": "Personal",
+  "icon": "Wrench",
+  "defaultConfig": {
+    "title": "Roomba care",
+    "showTitle": true,
+    "entities": "",
+    "entityFilter": "",
+    "soonPercent": 15,
+    "showDueDate": true,
+    "refreshMinutes": 10
+  },
+  "defaultSize": {
+    "w": 360,
+    "h": 300
+  },
+  "defaultStyle": {
+    "fontSize": 16,
+    "padding": 16,
+    "backgroundColor": "rgba(0, 0, 0, 0.35)",
+    "borderRadius": 16,
+    "backdropBlur": 6
+  },
+  "allowedDomains": [
+    "*"
+  ],
+  "permissions": [
+    "network",
+    "secrets",
+    "localNetwork"
+  ],
+  "secrets": [
+    {
+      "key": "ha_token",
+      "label": "Home Assistant access token",
+      "description": "A Long-Lived Access Token from Home Assistant: your profile > Security > Long-Lived Access Tokens. You can reuse the one the Home Assistant plugin has.",
+      "required": true,
+      "placeholder": "eyJhbGciOiJIUzI1NiIs..."
+    }
+  ],
+  "settingsSchema": {
+    "type": "object",
+    "properties": {
+      "haUrl": {
+        "type": "string",
+        "title": "Home Assistant URL",
+        "description": "The same address the Home Assistant plugin uses, for example http://homeassistant.local:8123",
+        "ui:widget": "text",
+        "ui:placeholder": "http://homeassistant.local:8123"
+      }
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "ui:widget": "text"
+      },
+      "showTitle": {
+        "type": "boolean",
+        "title": "Show title",
+        "ui:widget": "toggle"
+      },
+      "entityFilter": {
+        "type": "string",
+        "title": "Only sensors containing",
+        "description": "Leave empty to find every Roomba part sensor. With more than one robot, type part of its name, such as roomba_max.",
+        "ui:widget": "text",
+        "ui:placeholder": "roomba"
+      },
+      "entities": {
+        "type": "string",
+        "title": "Sensors to show (optional)",
+        "description": "Comma-separated entity ids, in the order to show them. Leave empty to find them automatically.",
+        "ui:widget": "text",
+        "ui:placeholder": "sensor.roomba_prime_part_filter, sensor.roomba_prime_part_main_brush"
+      },
+      "soonPercent": {
+        "type": "number",
+        "title": "Turn amber below (%)",
+        "description": "Used when Roomba+ doesn't say itself whether a part is due soon.",
+        "minimum": 1,
+        "maximum": 50,
+        "ui:widget": "slider"
+      },
+      "showDueDate": {
+        "type": "boolean",
+        "title": "Show the due date",
+        "ui:widget": "toggle"
+      },
+      "refreshMinutes": {
+        "type": "number",
+        "title": "Refresh every (minutes)",
+        "minimum": 1,
+        "maximum": 60,
+        "ui:widget": "slider"
+      }
+    }
+  },
+  "exports": {
+    "component": "default"
+  },
+  "dataRequirements": []
+}

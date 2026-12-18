@@ -1,11 +1,12 @@
 # Home Screens plugins
 
-Two plugins for [Home Screens](https://github.com/home-screens/home-screens) that bring back the changes I had made by hand to the built-in modules, so the Pi can stay on stock Home Screens and update normally.
+Plugins for [Home Screens](https://github.com/home-screens/home-screens) that bring back the changes I had made by hand to the built-in modules, so the Pi can stay on stock Home Screens and update normally.
 
 | Plugin | What it changes |
 |---|---|
 | **Todoist (done today)** (`todoist-plus`) | Tasks you tick off on the wall stay on the list, crossed out with a filled check, until midnight. The header and group counts show what is left to do. Uses the Todoist token already saved in Home Screens, so there is nothing extra to set up. |
 | **Garbage Day (green)** (`garbage-day-plus`) | The highlighted collection row uses a color you pick, green by default. |
+| **Roomba care** (`roomba-care`) | A countdown bar for each Roomba part (filter, main brush, edge brush, dust bag), read from Home Assistant. Green when fine, amber when due soon, red when it needs replacing. Most urgent part first. |
 
 The calendar changes don't need a plugin any more: Home Screens 1.17 does them itself. On the Calendar module set **View** to **Multi-week**, **Weeks to show** to 4, and the grid theme to **Vivid** (events filled with their calendar color) or **Clean** (start time in front of the title). Both join multi-day events into one bar and dim the days that have passed.
 
@@ -16,11 +17,22 @@ In the Home Screens editor: **Plugins > Browse > Install from URL…**, once for
 ```
 https://github.com/DKnight91/home-screens-plugins/releases/latest/download/todoist-plus.tgz
 https://github.com/DKnight91/home-screens-plugins/releases/latest/download/garbage-day-plus.tgz
+https://github.com/DKnight91/home-screens-plugins/releases/latest/download/roomba-care.tgz
 ```
 
 Then swap the built-in Todoist and Garbage Day modules on your screens for **Todoist (done today)** and **Garbage Day (green)** from the module list (category **Personal**), and copy your settings across.
 
 The download links only work while this repository is public.
+
+### Roomba care setup
+
+The part countdowns come from the **Roomba+** integration in Home Assistant (Settings > Marketplace, or HACS before HA 2026.11), set up with your iRobot account. Matter alone doesn't report part wear. Roomba+ talks to the Roomba Max over iRobot's cloud, so it can sit beside the Matter connection. It creates sensors like `sensor.<robot>_prime_part_filter`; the plugin finds them by itself.
+
+On the Pi, after installing the plugin:
+
+1. **Plugins > Installed > Roomba care**: set **Home Assistant URL** (the same one the Home Assistant plugin uses).
+2. Add the **Roomba care** module to a screen, open its **Secrets** section and paste a Home Assistant Long-Lived Access Token (you can reuse the Home Assistant plugin's).
+3. Optional: with more than one robot, put part of its name in **Only sensors containing**, or list exact sensors in **Sensors to show**.
 
 ## Making a change
 

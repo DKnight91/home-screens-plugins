@@ -2,7 +2,7 @@
   "name": "home-screens-plugins",
   "private": true,
   "version": "0.0.0",
-  "description": "Daniel's Home Screens plugins: Todoist (done today) and Garbage Day (green).",
+  "description": "Daniel's Home Screens plugins: Todoist (done today), Garbage Day (green) and Roomba care.",
   "license": "MIT",
   "type": "module",
   "scripts": {
